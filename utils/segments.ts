@@ -75,7 +75,7 @@ export const fetchAndParseSegments = async (
   try {
     const [introRes, creditRes] = await Promise.allSettled([
       api.axiosInstance.get<IntroTimestamps>(
-        `${api.basePath}/Episode/${itemId}/IntroTimestamps`,
+        `${api.basePath}/Episode/${itemId}/Timestamps`,
         {
           headers: getAuthHeaders(api),
         },
@@ -88,10 +88,13 @@ export const fetchAndParseSegments = async (
       ),
     ]);
 
-    if (introRes.status === "fulfilled" && introRes.value.data.Valid) {
+    if (
+      introRes.status === "fulfilled" &&
+      introRes.value.data.Introduction.Valid
+    ) {
       introSegments.push({
-        startTime: introRes.value.data.IntroStart,
-        endTime: introRes.value.data.IntroEnd,
+        startTime: introRes.value.data.Introduction.Start,
+        endTime: introRes.value.data.Introduction.End,
         text: "Intro",
       });
     }
